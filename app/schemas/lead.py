@@ -43,3 +43,14 @@ class LeadResponse(BaseModel):
     updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+class LeadBatchCreate(BaseModel):
+    leads: list[LeadCreate]
+
+
+class LeadBatchUpdateItem(LeadUpdate):
+    lead_id: int
+
+
+class LeadBatchUpdate(BaseModel):
+    updates: list[LeadBatchUpdateItem]

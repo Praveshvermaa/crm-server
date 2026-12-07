@@ -24,6 +24,7 @@ auth_router = APIRouter(
 )
 async def register_user(
     user_data: UserCreate,
+    response: Response,
     db: AsyncSession = Depends(get_db),
 ):
     # Check whether email already exists
@@ -60,6 +61,17 @@ async def register_user(
         await db.rollback()
         raise
 
+    access_token = create_access_token(new_user.id)
+
+    response.set_cookie(
+        key="access_token",
+        value=access_token,
+        httponly=True,
+        secure=False,
+        samesite="lax",
+        max_age=30 * 60,
+        path="/",
+    )
     return new_user
 
 

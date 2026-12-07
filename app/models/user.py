@@ -51,3 +51,10 @@ class User(Base):
         onupdate=func.now(),
         nullable=False
     )
+
+    gmail_integration = relationship(
+    "GmailIntegration",
+    back_populates="user",
+    uselist=False,
+    cascade="all, delete-orphan",
+)

@@ -2,15 +2,15 @@ from langchain_openai import ChatOpenAI
 
 from app.config.settings import settings
 from app.tools.lead_tools import (
-   search_leads,
+    search_leads,
     get_lead_details,
     get_lead_activities,
     search_followups,
-    create_lead,
-    log_lead_activity,
-    update_lead,
-    create_followup,
-    update_followup,
+    create_leads,
+    log_lead_activities,
+    update_leads,
+    create_followups,
+    update_followups,
 )
 
 
@@ -21,15 +21,15 @@ llm = ChatOpenAI(
 )
 
 tools = [
-   search_leads,
+    search_leads,
     get_lead_details,
     get_lead_activities,
     search_followups,
-    create_lead,
-    log_lead_activity,
-    update_lead,
-    create_followup,
-    update_followup,
+    create_leads,
+    log_lead_activities,
+    update_leads,
+    create_followups,
+    update_followups,
 ]
 
 llm_with_tools = llm.bind_tools(tools)

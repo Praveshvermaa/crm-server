@@ -11,6 +11,11 @@ from app.config.settings import settings
 from app.agent.graph import build_graph
 from app.api.router import api_router
 
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.core.logging_config import setup_logging
+
+setup_logging()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -27,6 +32,8 @@ async def lifespan(app: FastAPI):
 
         await checkpointer.setup()
 
+        app.state.checkpointer = checkpointer
+
         app.state.graph = build_graph(checkpointer)
 
         print("PostgreSQL checkpointer initialized")
@@ -41,6 +48,16 @@ app = FastAPI(
     description="An AI-powered CRM assistant for managing and qualifying sales leads.",
     version="1.0.0",
     lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 app.include_router(api_router, prefix="/api")

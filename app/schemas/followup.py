@@ -42,3 +42,10 @@ class FollowUpResponse(BaseModel):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class FollowUpBatchUpdate(FollowUpUpdate):
+    followup_id: int
+
+class FollowUpBatchUpdateItem(FollowUpUpdate):
+    followup_id: int
